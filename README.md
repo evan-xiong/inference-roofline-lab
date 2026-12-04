@@ -6,6 +6,16 @@
 >
 > 版本说明与回退方式见 [VERSION.md](VERSION.md)。
 
+## 页面预览
+
+![Step 1 模型负载画像总览](docs/images/step1-dashboard.png)
+
+上图是 **Step 1 模型负载画像总览**，展示 GLM、Kimi K3.1 Pro、DeepSeek V4 Pro 在 Decode、BS=1、128K 上下文下的计算量、总访存量、权重读取、驻留和阶段分解。
+
+- 左侧可选择模型、精度和 BS/上下文；其他页签提供 Attention、MoE、容量/数据交换、参数化演进和架构演进分析。
+- 图中数值是工作簿与公开模型配置驱动的复算/估算，**不是实测 HBM 流量或芯片性能预测**。
+- 本截图来自独立源码副本启动后的实际页面，不代表 GitHub 页面本身可以直接拖动滑块。
+
 ## 当前网页
 
 - **总览**：各模型/Stage 的 GFLOPs、权重读取、缓存访问、AI、驻留、GEMM 激活参数和完整权重池。
@@ -66,6 +76,22 @@ start-app.cmd
 ```
 
 然后访问 [http://localhost:8501](http://localhost:8501)。关闭启动窗口即可停止应用；默认仅监听本机 `localhost`，不是公开网站。
+
+### 如何确认是“新下载目录”启动的网页？
+
+`localhost:8501` 只表示本机端口，不能单凭 URL 判断是哪一个目录在服务。建议按下面顺序验证：
+
+1. **先关闭所有旧的 `start-app.cmd` / `start-shared.cmd` 窗口**。访问 `http://localhost:8501` 应提示无法连接。
+2. 在新的下载目录运行 `bootstrap-environment.cmd`，再运行该目录下的 `start-app.cmd`。启动窗口应显示 `Uvicorn server started on localhost:8501`。
+3. 保持这个新窗口开启，再访问 `http://localhost:8501`。此时页面才是新目录启动的应用。
+4. 若要进一步确认进程目录，可在新目录的命令行执行：
+   ```bat
+   .venv\Scripts\python.exe -c "import os, streamlit; print(os.getcwd()); print(streamlit.__file__)"
+   ```
+   输出应指向新下载目录，而不是原项目目录。
+5. 使用完毕后关闭新启动窗口，避免下次又混淆服务来源。
+
+**验证结论**：本项目已在不含原 `.venv` 的独立源码副本中完成依赖安装、全部 41 项测试和 Streamlit 启动，健康检查返回 HTTP 200；首页截图来自该独立副本。
 
 ### 标准 Python 环境（跨平台）
 
