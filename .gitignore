@@ -1,0 +1,39 @@
+# Local Python environments, caches and credentials
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.streamlit/*
+!.streamlit/config.toml.example
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*secrets*.json
+*credentials*.json
+
+# Local inputs: never commit source spreadsheets by default
+inputs/*
+!inputs/README.md
+
+# Model, chip and scenario configurations may contain sensitive specifications
+configs/*
+!configs/README.md
+
+# Generated files and diagnostics
+build/
+out/
+snapshots/
+notes/environment.md
+*.log
+
+# Office temporary files
+~$*.xlsx
+~$*.xlsm
+
+# OS files
+Thumbs.db
+Desktop.ini

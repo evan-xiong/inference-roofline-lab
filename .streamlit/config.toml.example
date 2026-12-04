@@ -1,0 +1,9 @@
+# Optional local configuration. Copy to config.toml only if customization is needed.
+# config.toml is excluded from Git with the entire .streamlit/ directory.
+[server]
+address = "localhost"
+port = 8501
+headless = true
+
+[browser]
+gatherUsageStats = false

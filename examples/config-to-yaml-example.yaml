@@ -1,0 +1,46 @@
+# Example only: how a standard config.json maps to the minimal research schema.
+# Values below are illustrative synthetic values, not a real vendor model.
+model:
+  key: synthetic_gqa
+  family: synthetic
+  display_name: "Synthetic GQA Example"
+  architecture: "GQA + SwiGLU MoE"
+  role: "Synthetic input-schema example"
+  official_config: "https://example.invalid/config.json"
+  source_ids: "SYNTHETIC_EXAMPLE"
+
+geometry:
+  hidden_size: 4096
+  num_layers: 4
+  attention_heads: 32
+  vocab_size: 128000
+
+moe:
+  num_moe_layers: 3
+  num_dense_layers: 1
+  dense_intermediate: 14336
+  expert_count: 8
+  experts_per_token: 2
+  shared_experts: 1
+  expert_intermediate: 1408
+  expert_hidden: 4096
+
+attention:
+  kind: gqa
+  kv_heads: 8
+  head_dim: 128
+
+precision:
+  matrix_weight: 1.0
+  expert_weight: 1.0
+  kv: 1.0
+  indexer: 1.0
+  recurrent_state: 1.0
+  router: 4.0
+  lm_head: 2.0
+  norm_embedding: 2.0
+  indexer_scalar_weight: 4.0
+  kda_small_weight: 4.0
+
+notes:
+  precision_note: "Synthetic example; not a deployment or vendor claim."

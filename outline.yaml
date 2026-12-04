@@ -1,0 +1,67 @@
+version: 1.7
+title: "国内代表性模型 Decode 负载画像：存、算、网"
+subtitle: "GLM / Kimi / DeepSeek · BS=1 基准 · 上下文与 BS 动态分析 · 演进情景"
+language: zh-CN
+core_message: "从模型结构和阶段级负载出发，识别不同模型随 BS 与上下文变化的计算、访存、容量和逻辑通信瓶颈，为后续 SLA 与系统/芯片分解提供统一输入。"
+
+deliverables:
+  - type: web
+    path: src/app.py
+    status: implemented_v0.7
+  - type: validation
+    path: out/step1-validation-v0.1.md
+    status: implemented_v0.1
+  - type: source_data
+    path: out/step1-stage-metrics-v0.1.csv
+    status: implemented_v0.1
+
+chapters:
+  - id: ch1
+    title: "统一口径与 BS=1 总览"
+    key_message: "在相同 Decode、S 和单位口径下比较三家模型，保留各模型精度差异，不把综合 AI 当作唯一结论。"
+    evidence: [S002, S004, S006, S007]
+    exhibits: [model_summary_cards, stage_metric_table, stage_ai_scatter]
+    ui: "总览"
+    status: implemented_v0.1
+  - id: ch2
+    title: "Attention / Linear Attention"
+    key_message: "将投影、矩阵吸收、核心注意力、索引扫描及 KDA 状态递推分别呈现，区分权重、缓存读取与静态容量。"
+    evidence: [S002, S004, S006, S007]
+    exhibits: [attention_stage_breakdown, context_scaling, combined_model_context_curves, overlay_model_selector, log_axis_toggle, attention_vs_batch_curves, multi_model_batch_context_heatmaps]
+    ui: "Attention"
+    status: implemented_v0.6
+  - id: ch3
+    title: "MoE / FFN"
+    key_message: "拆分路由、共享专家、路由专家及潜空间投影，呈现 BS 增长导致的独立专家激活和权重流量变化。"
+    evidence: [S002, S004, S006, S007]
+    exhibits: [moe_stage_breakdown, unique_experts_curve, batch_scaling]
+    ui: "MoE"
+    status: implemented_v0.1
+  - id: ch4
+    title: "容量与系统内数据交换"
+    key_message: "权重/KV/KDA 容量与模型隐含的数据共享、路由扇出和状态更新分开呈现；紧耦合单系统视角下不把缓存读取或未经映射的逻辑量冒充物理网络字节。"
+    evidence: [S001, S002, S003, S004, S005, S006]
+    exhibits: [capacity_curves, exchange_map, routing_fanout, residency_notes]
+    ui: "容量与数据交换"
+    status: implemented_v0.1
+  - id: ch5
+    title: "参数化演进"
+    key_message: "Attention与MoE分开做显式what-if，观察TopK、专家组织、上下文与精度变化对计算、访存、AI和驻留的影响，不将情景当厂商预测。"
+    evidence: [S004, S006, S007]
+    exhibits: [attention_scenario_editor, moe_scenario_editor, continuous_parameter_scan]
+    ui: "参数化演进"
+    status: implemented_v0.7
+  - id: ch5b
+    title: "架构演进"
+    key_message: "CED、Loop Transformer和AttentionRes属于独立结构变化，后续用专门配置和公式接入，不与普通参数缩放混用。"
+    evidence: []
+    exhibits: [architecture_evolution_placeholders]
+    ui: "架构演进"
+    status: planned
+  - id: ch6
+    title: "来源、复算与边界"
+    key_message: "每个核心数字可追溯到工作簿参数、独立公式或显式估算；未建模项和冲突并列展示。"
+    evidence: [S001, S002, S003, S004, S005, S006, S007]
+    exhibits: [validation_table, assumption_register, source_register]
+    ui: "口径与验证"
+    status: implemented_v0.1

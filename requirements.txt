@@ -1,0 +1,12 @@
+# Application and interactive charts
+streamlit>=1.68,<2
+plotly>=7.2,<8
+
+# Parameterized calculations and configuration
+numpy>=2.3,<3
+pandas>=3.0,<4
+PyYAML>=6.0,<7
+
+# Excel import, audit and export
+openpyxl>=3.1,<4
+XlsxWriter>=3.2,<4

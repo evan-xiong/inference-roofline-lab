@@ -1,0 +1,84 @@
+# Minimal model description for Decode workload analysis.
+# Copy this file to configs/models/<model_key>.yaml and replace all values.
+# No AI-preprocessed Roofline workbook is required.
+
+model:
+  key: example_moe
+  family: example
+  display_name: "Example-MoE"
+  architecture: "GQA + standard SwiGLU MoE"
+  role: "User-provided model geometry"
+  official_config: "https://example.invalid/config.json"
+  source_ids: "USER_CONFIG"
+
+geometry:
+  hidden_size: 4096
+  num_layers: 40
+  attention_heads: 32
+  vocab_size: 128256
+
+moe:
+  num_moe_layers: 38
+  num_dense_layers: 2
+  dense_intermediate: 14336
+  expert_count: 64
+  experts_per_token: 8
+  shared_experts: 1
+  expert_intermediate: 1408
+  expert_hidden: 4096
+
+attention:
+  # Currently supported built-in formulas:
+  # mla_dsa, csa_hca, kda_dsa, kda_dense, gqa (new generic path).
+  kind: gqa
+  kv_heads: 8
+  head_dim: 128
+
+# Values describe stored bytes, not guaranteed compute formats.
+precision:
+  matrix_weight: 1.0
+  expert_weight: 1.0
+  kv: 1.0
+  indexer: 1.0
+  recurrent_state: 1.0
+  router: 4.0
+  lm_head: 2.0
+  norm_embedding: 2.0
+  indexer_scalar_weight: 4.0
+  kda_small_weight: 4.0
+
+# Optional fields for MLA/DSA, CSA/HCA, KDA and LatentMoE.
+# Omit when attention.kind=gqa. See existing built-in models for reference.
+optional:
+  q_lora_rank: 0
+  kv_lora_rank: 0
+  qk_nope_dim: 0
+  qk_rope_dim: 0
+  value_dim: 0
+  attention_head_dim: 0
+  output_groups: 1
+  output_lora_rank: 0
+  hc_params: 0
+  indexer_layers: 0
+  indexer_heads: 0
+  indexer_dim: 0
+  index_topk: 0
+  csa_layers: 0
+  hca_layers: 0
+  sliding_window: 0
+  csa_ratio: 4
+  hca_ratio: 128
+  kda_layers: 0
+  kda_head_dim: 0
+  kda_small_projection: false
+  kda_recurrent_flops_factor: 6.0
+  kda_short_conv_kernel: 4
+  kda_state_bytes: 1.0
+  learned_router_layers: 0
+  attention_norms_per_layer: 2
+  latent_moe: false
+  kv_heads: 8
+
+notes:
+  precision_note: "Research precision assumption; validate against deployment configuration."
+  assumptions: "Logical single-replica Decode; no physical network mapping."
