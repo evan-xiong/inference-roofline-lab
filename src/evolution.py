@@ -113,8 +113,12 @@ def parameter_scan(
 ) -> pd.DataFrame:
     rows = []
     for value in values:
-        scenario_spec, scenario_precision = apply_knob_updates(spec, precision, {knob: value})
-        rows.append({"knob": knob, "value": value, "context": context, "model_key": spec.key, "model": spec.display_name, **scenario_summary(scenario_spec, scenario_precision, batch_size, context, group)})
+        if knob == "context":
+            scenario_spec, scenario_precision = spec, precision
+        else:
+            scenario_spec, scenario_precision = apply_knob_updates(spec, precision, {knob: value})
+        scenario_context = int(value) if knob == "context" else context
+        rows.append({"knob": knob, "value": value, "context": scenario_context, "model_key": spec.key, "model": spec.display_name, **scenario_summary(scenario_spec, scenario_precision, batch_size, scenario_context, group)})
     return pd.DataFrame(rows)
 
 

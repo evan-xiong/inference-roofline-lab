@@ -1,4 +1,4 @@
-version: 1.7
+version: 1.8
 title: "国内代表性模型 Decode 负载画像：存、算、网"
 subtitle: "GLM / Kimi / DeepSeek · BS=1 基准 · 上下文与 BS 动态分析 · 演进情景"
 language: zh-CN
@@ -7,7 +7,7 @@ core_message: "从模型结构和阶段级负载出发，识别不同模型随 B
 deliverables:
   - type: web
     path: src/app.py
-    status: implemented_v0.7
+    status: implemented_v0.8
   - type: validation
     path: out/step1-validation-v0.1.md
     status: implemented_v0.1
@@ -48,12 +48,12 @@ chapters:
     title: "参数化演进"
     key_message: "Attention与MoE分开做显式what-if，观察TopK、专家组织、上下文与精度变化对计算、访存、AI和驻留的影响，不将情景当厂商预测。"
     evidence: [S004, S006, S007]
-    exhibits: [attention_scenario_editor, moe_scenario_editor, continuous_parameter_scan]
+    exhibits: [attention_route_cards, moe_route_cards, attention_scenario_editor, moe_scenario_editor, continuous_parameter_scan]
     ui: "参数化演进"
-    status: implemented_v0.7
+    status: implemented_v0.8
   - id: ch5b
     title: "架构演进"
-    key_message: "CED、Loop Transformer和AttentionRes属于独立结构变化，后续用专门配置和公式接入，不与普通参数缩放混用。"
+    key_message: "CED和Loop Transformer属于独立结构变化，后续用专门配置和公式接入，不与普通参数缩放混用。"
     evidence: []
     exhibits: [architecture_evolution_placeholders]
     ui: "架构演进"

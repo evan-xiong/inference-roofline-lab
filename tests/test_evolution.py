@@ -51,6 +51,33 @@ class EvolutionTests(unittest.TestCase):
         self.assertTrue(scan["cache_read_gb"].is_monotonic_increasing)
         self.assertTrue((scan["context"] == 131072).all())
 
+    def test_route_specific_scan_options_and_values(self) -> None:
+        from evolution_ui import attention_scan_options, moe_scan_options, scan_values
+        glm_attention = attention_scan_options(GLM)
+        self.assertIn("index_topk", glm_attention)
+        self.assertNotIn("kda_layers", glm_attention)
+        self.assertNotIn("csa_ratio", glm_attention)
+        kimi_attention = attention_scan_options(KIMI)
+        self.assertIn("kda_layers", kimi_attention)
+        self.assertIn("kda_head_dim", kimi_attention)
+        self.assertNotIn("csa_ratio", kimi_attention)
+        deepseek_attention = attention_scan_options(DEEPSEEK)
+        self.assertIn("csa_ratio", deepseek_attention)
+        self.assertIn("csa_layers", deepseek_attention)
+        self.assertNotIn("indexer_layers", deepseek_attention)
+        self.assertIn("sliding_window", deepseek_attention)
+        self.assertNotIn("kda_layers", deepseek_attention)
+        self.assertIn("expert_weight", moe_scan_options(KIMI))
+        self.assertEqual(scan_values(GLM, precision_for_model(GLM, "native_w4"), "context")[-1], 2097152)
+
+    def test_new_scan_parameters_change_expected_group(self) -> None:
+        for knob, values in (("context", [32768, 131072]), ("kda_head_dim", [64, 128]), ("recurrent_state", [1.0, 2.0])):
+            scan = parameter_scan(KIMI, precision_for_model(KIMI, "native_w4"), 4, 131072, knob, values, "Attention")
+            self.assertGreater(scan.iloc[1]["resident_gb"], scan.iloc[0]["resident_gb"])
+        scan = parameter_scan(KIMI, precision_for_model(KIMI, "native_w4"), 16, 131072, "expert_weight", [0.5, 1.0], "MoE")
+        self.assertGreater(scan.iloc[1]["traffic_gb"], scan.iloc[0]["traffic_gb"])
+        self.assertGreater(scan.iloc[0]["ai"], scan.iloc[1]["ai"])
+
     def test_invalid_expert_topk_is_rejected(self) -> None:
         with self.assertRaises(ValueError):
             apply_knob_updates(GLM, precision_for_model(GLM, "native_w4"), {"expert_count": 4, "experts_per_token": 8})
